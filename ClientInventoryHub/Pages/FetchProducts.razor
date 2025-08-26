@@ -1,0 +1,68 @@
+@page "/fetchproducts"
+@page "/"
+
+@inject ProductService ProductService
+
+
+<h3>Product List</h3>
+
+<div class="table-container">
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger">@errorMessage</div>
+    }
+    else if (products == null)
+    {
+        <li>Loading...</li>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in products)
+                {
+                    <tr>
+                        <td>@product.Id</td>
+                        <td>@product.Name</td>
+                        <td>@product.Price</td>
+                        <td>@product.Stock</td>
+                        <td>@product.Category?.Name</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@using Shared.Model
+
+@code {
+    private Product[]? products;
+    private string? errorMessage;
+    private const string LoadErrorMessage = "Failed to load products.";
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            products = await ProductService.GetProductsAsync();
+        }
+        catch
+        {
+            errorMessage = LoadErrorMessage;
+        }
+    }
+
+    
+}

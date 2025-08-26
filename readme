@@ -1,0 +1,12 @@
+# InventoryHub
+
+InventoryHub is a full-stack web application for managing product inventory, built with ASP.NET Core for the backend API and Blazor for the frontend UI. The solution demonstrates modern integration patterns, real-time updates, and performance optimization techniques.
+
+## Project Structure
+
+- `ServerInventoryHub/` - ASP.NET Core backend API
+- `ClientInventoryHub/` - Blazor frontend client
+- `Shared/` - Shared models and route constants
+- `README.md` - Project documentation
+- `.gitignore` - Git ignore rules
+

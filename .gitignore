@@ -1,0 +1,49 @@
+# .NET build artifacts
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code settings
+.vscode/
+
+# Build results
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+
+# NuGet packages
+*.nupkg
+packages/
+.nuget/
+
+# ASP.NET Core secrets
+Secrets/
+
+# Node modules (if any frontend uses npm)
+node_modules/
+
+# Environment files
+.env
+
+# Publish output
+wwwroot/dist/
+wwwroot/static/
+
+# Dependency directories
+node_modules/
+*/wwwroot/lib/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Mac and Linux system files
+.DS_Store
+Thumbs.db
